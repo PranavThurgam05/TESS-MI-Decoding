@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw and processed datasets
+data/raw/
+data/processed/
+
+# Large data files
+*.zip
+*.gdf
+*.npz
+*.npy
+*.fif
+
+# Python cache
+__pycache__/
