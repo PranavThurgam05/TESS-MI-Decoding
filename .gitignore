@@ -235,3 +235,12 @@ data/processed/
 
 # Python cache
 __pycache__/
+
+# Original dataset
+d1_Main_Group_n20/
+
+# Additional EEG data formats and MATLAB files
+*.edf
+*.bdf
+*.mat
+*.h5
