@@ -244,3 +244,6 @@ d1_Main_Group_n20/
 *.bdf
 *.mat
 *.h5
+
+# Follow-up analysis
+followup/data/processed/

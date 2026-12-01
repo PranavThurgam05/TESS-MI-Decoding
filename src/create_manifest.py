@@ -1,4 +1,9 @@
-from config import RAW_DIR, METADATA_DIR
+from config import (
+    RAW_DIR,
+    METADATA_DIR,
+    SESSIONS,
+    EXPECTED_RECORDINGS
+)
 
 import pandas as pd
 import re
@@ -40,7 +45,10 @@ for folder_name, group in groups.items():
 
         # Only use sessions 3 and 4
 
-        if session not in [3, 4]:
+        if session not in SESSIONS:
+            continue
+
+        if session == 5 and group != "Rest":
             continue
 
         # Find the corresponding probability log
@@ -80,7 +88,7 @@ df = df.sort_values(
 ).reset_index(drop=True)
 
 
-assert len(df) == 160
+assert len(df) == EXPECTED_RECORDINGS
 
 assert not df.duplicated(
     ["group", "subject", "session", "run"]
