@@ -1,0 +1,11 @@
+target,k,calibration_left,calibration_right,test_left,test_right,eligible
+4,5,40,40,37,38,True
+8,5,33,34,28,30,True
+9,5,38,40,40,40,True
+10,5,40,39,33,34,True
+13,5,25,28,27,29,True
+17,5,28,28,33,34,True
+18,5,39,39,37,38,True
+19,5,40,35,40,40,True
+20,5,40,30,40,37,True
+22,5,35,33,36,32,True
