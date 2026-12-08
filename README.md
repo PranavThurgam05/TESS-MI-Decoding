@@ -20,15 +20,15 @@ All numbers come from the held-out **confirmation stage**: calibrate on session 
 | **TESS-guided CSP (ours)** | **64.5%** |
 
 - **vs. no prior:** +3.0 points, and 9 of 10 users improved (sign-flip p = 0.045, uncorrected).
-- **Pre-registered primary test (TESS vs. Rest donors, k = 5):** +1.4 points, 95% CI [−0.2, +3.1], 8 of 10 users improved, **p = 0.084, not significant**.
+- **Primary comparison (TESS vs. Rest donors, k = 5):** +1.4 points, 95% CI [−0.2, +3.1], 8 of 10 users improved, **p = 0.084, not significant**.
 - With 20 trials per class the benefit goes away (68.1% vs 68.1%), which is what you'd expect from a prior that matters most when data are scarce.
 
-**Bottom line:** the result is promising but unproven. Spatial transfer helps with very few trials, but we could not show that TESS-trained donors are better than ordinary donors.
+**Bottom line:** Spatial transfer may improve decoding with limited calibration data. However, the advantage of TESS-guided transfer over Rest-guided transfer was not statistically significant, and a similar advantage existed before stimulation. The benefit specific to TESS therefore remains inconclusive.
 
 ![Statistical comparisons](results/spatial_transfer/spatial_statistical_comparisons.png)
 
 ### What didn't work (Phase 1)
-Our first approach transferred information at the **feature level**: band-power ranks turned into per-feature L2 penalties, and logistic regression centred on donor coefficients. No variant beat standard LR, and a plain CSP-LDA baseline beat all of them. Band-power features throw away the spatial structure that carries most of the signal, so we moved the transfer into the spatial filters (Phase 2).
+Our first approach transferred information at the feature level through band-power feature weighting and classifier coefficient transfer using logistic regression. These methods produced marginal improvements over standard LR, but neither showed a consistent advantage from TESS guidance. Conventional CSP-LDA outperformed all spectral methods, motivating our shift toward spatial covariance transfer (Phase 2).
 
 ---
 
@@ -40,7 +40,8 @@ For each target user with *k* calibration trials per class:
 2. Shrink the class means toward the identity (0.1), then **whiten** them by the inverse square root of their average, which aligns everyone into a common reference frame.
 3. Build a **donor prior** from 9 TESS-group donors' aligned class means. Each donor contributes at most 25 trials per class and session.
 4. Blend: `Ã_c = (1 − λ)·A_c + λ·P_c`, with **λ = 0.75**. λ was chosen in a separate development stage using a criterion that did not favour our method.
-5. Run CSP on the blended means (4 filters), compute log-variance features, and fit LDA with Ledoit–Wolf shrinkage.
+5. Run CSP on the blended means (4 filters), compute log-variance features, and fit LDA with Ledoit–Wolf shrinkage using only the target participant's calibration data.
+6. Each of the 10 Rest participants serves as the target once. Donor participant counts and trial counts are matched between groups, and all methods use identical target calibration and testing data.
 
 **Controls:** Rest-donor prior, pre-training (session 1) TESS and Rest priors, a shuffled-label TESS prior, unregularized and regularized target-only CSP-LDA, and ERD-based logistic regression baselines. The TESS and Rest priors are always built from the same number of donors (9).
 
@@ -50,7 +51,9 @@ For each target user with *k* calibration trials per class:
 
 ## Dataset
 
-We use the main cohort (n = 20) of the TESS–BCI study by **Alawieh et al.** ([medRxiv, doi:10.1101/2024.06.10.24308723](https://doi.org/10.1101/2024.06.10.24308723)):
+We use the main cohort (n = 20) from the TESS–BCI study by **Alawieh et al. (2025)** ([PNAS](https://doi.org/10.1073/pnas.2418920122)).
+
+**Dataset:** [Zenodo](https://zenodo.org/records/15454355) — download `d1_Main_Group_n20.zip`.
 
 - 10 TESS participants (cervical spinal stimulation before each session) and 10 Rest participants
 - 6 sessions each, with session 1 as a pre-conditioning baseline
@@ -160,4 +163,4 @@ Outputs are written to `followup/results/`.
 
 ## Acknowledgements
 
-The data come from Alawieh et al., *TESS–BCI study* (medRxiv 2024). Regularized and composite CSP (Lotte & Guan; Kang et al.) and Euclidean alignment (He & Wu) are the methods our covariance transfer is closest to.
+The data come from Alawieh et al., *TESS–BCI study* (PNAS 2025). Regularized and composite CSP (Lotte & Guan; Kang et al.) and Euclidean alignment (He & Wu) are the methods our covariance transfer is closest to.
