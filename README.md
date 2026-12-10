@@ -164,3 +164,11 @@ Outputs are written to `followup/results/`.
 ## Acknowledgements
 
 The data come from Alawieh et al., *TESS–BCI study* (PNAS 2025). Regularized and composite CSP (Lotte & Guan; Kang et al.) and Euclidean alignment (He & Wu) are the methods our covariance transfer is closest to.
+=======
+
+## Project Demonstration Notebook
+
+`project.ipynb` compares target-only, regularized, Rest-guided and TESS-guided CSP-LDA on one real held-out target participant, and displays the saved aggregate results. `project.html` contains its executed outputs. `demo/sample_data.npz` contains the small derived EEG covariance sample and donor priors (see `demo/README.md` for attribution). The notebook does not require raw EEG, a GPU or full experiment execution.
+
+From the repository root, install `requirements-demo.txt` and open `project.ipynb` in Jupyter or VS Code.
+

@@ -247,3 +247,5 @@ d1_Main_Group_n20/
 
 # Follow-up analysis
 followup/data/processed/
+# Small attributed demonstration sample
+!/demo/sample_data.npz
